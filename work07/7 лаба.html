@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Часовая мастерская — SVG-графика</title>
+<style>
+:root{--ink:#17243a;--muted:#607086;--accent:#c58b3c;--paper:#f5f1e8;--line:#dfd5c4}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 Arial,sans-serif;color:var(--ink);background:var(--paper)}
+header{padding:24px 5%;background:#17243a;color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-size:1.35rem;font-weight:700;letter-spacing:.04em}
+nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:white;text-decoration:none;padding:8px 12px;border:1px solid #536176;border-radius:20px}
+nav a:hover,nav a:focus-visible{background:var(--accent);outline:3px solid #f5d9a8;outline-offset:2px}
+main{width:min(1100px,92%);margin:32px auto}h1,h2{line-height:1.2}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;background:white;border-radius:22px;padding:clamp(20px,4vw,44px);box-shadow:0 12px 35px #17243a12}
+.hero p{color:var(--muted)}.art{width:100%;max-width:440px;margin:auto;display:block}
+.panel{margin-top:28px;background:white;border-radius:20px;padding:24px}.icons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.icon-card{text-align:center;background:#faf8f3;border:1px solid var(--line);border-radius:16px;padding:18px}
+.icon-card svg{width:76px;height:76px}.icon-card p{color:var(--muted);margin-bottom:0}
+@keyframes swing{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(28deg)}}
+.pendulum{transform-origin:200px 55px;animation:swing 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.pendulum{animation:none;transform:rotate(0)}}
+@media(max-width:700px){header{align-items:flex-start}.hero{grid-template-columns:1fr}.icons{grid-template-columns:1fr}.art{max-width:320px}}
+footer{text-align:center;color:var(--muted);padding:24px}
+</style></head>
+<body>
+<header><div class="brand">ТИК-ТАК · Часовая мастерская</div><nav aria-label="Основное меню"><a href="#catalog">Каталог</a><a href="#repair">Ремонт</a><a href="#address">Адрес</a></nav></header>
+<main>
+<section class="hero" id="catalog">
+<div><p>ТОЧНОСТЬ В КАЖДОЙ СЕКУНДЕ</p><h1>Часовая мастерская «Тик-Так»</h1>
+<p>Подбираем часы для повседневной жизни и особых случаев. Восстанавливаем механизмы, которым доверяют поколения. Бережно относимся к каждой детали и истории ваших часов.</p>
+<p><strong>Вариант 08 · Практическая работа по SVG-графике</strong></p></div>
+<svg class="art" viewBox="0 0 400 400" role="img" aria-label="Циферблат с круглым корпусом и двумя стрелками разной длины">
+<circle cx="200" cy="200" r="160" fill="#17243a"/><circle cx="200" cy="200" r="143" fill="#fffaf0" stroke="#c58b3c" stroke-width="8"/>
+<g stroke="#17243a" stroke-width="5" stroke-linecap="round">
+<path d="M200 78v18 M200 304v18 M78 200h18 M304 200h18"/>
+<path d="M114 114l13 13 M273 273l13 13 M286 114l-13 13 M127 273l-13 13"/>
+</g>
+<path d="M200 200V112" stroke="#17243a" stroke-width="12" stroke-linecap="round"/>
+<path d="M200 200l78 48" stroke="#c58b3c" stroke-width="8" stroke-linecap="round"/>
+<circle cx="200" cy="200" r="12" fill="#c58b3c"/>
+</svg></section>
+<section class="panel" id="repair"><h2>Наши услуги</h2><div class="icons">
+<article class="icon-card"><svg viewBox="0 0 100 100" role="img" aria-label="Иконка часов"><circle cx="50" cy="50" r="34" fill="none" stroke="#17243a" stroke-width="7"/><path d="M50 28v23l18 10" fill="none" stroke="#c58b3c" stroke-width="6" stroke-linecap="round"/></svg><h3>Каталог</h3><p>Механические и кварцевые часы на каждый день.</p></article>
+<article class="icon-card"><svg viewBox="0 0 100 100" role="img" aria-label="Иконка инструмента"><path d="M25 25a22 22 0 0 0 28 28L78 78l-12 12-25-25A22 22 0 0 1 25 25z" fill="#c58b3c" stroke="#17243a" stroke-width="5"/><path d="M22 22l16 16" stroke="#17243a" stroke-width="6"/></svg><h3>Ремонт</h3><p>Диагностика, настройка и замена деталей.</p></article>
+<article class="icon-card"><svg viewBox="0 0 100 100" role="img" aria-label="Метка на карте"><path d="M50 88S18 54 18 37a32 32 0 1 1 64 0C82 54 50 88 50 88z" fill="#c58b3c" stroke="#17243a" stroke-width="5"/><circle cx="50" cy="37" r="11" fill="#fffaf0"/></svg><h3>Адрес</h3><p>Йошкар-Ола, улица Мастерская, 8.</p></article>
+</div></section>
+<section class="panel"><h2>Маятник — анимированный знак</h2><p>Стержень и груз качаются на равные углы относительно верхнего шарнира. При включённой настройке «уменьшение движения» анимация останавливается.</p>
+<svg viewBox="0 0 400 300" width="100%" style="max-width:500px;display:block;margin:auto" role="img" aria-label="Маятник с качающимся стержнем и грузом">
+<path d="M80 55H320" stroke="#dfd5c4" stroke-width="8" stroke-linecap="round"/>
+<g class="pendulum"><path d="M200 55L200 225" stroke="#17243a" stroke-width="9" stroke-linecap="round"/><circle cx="200" cy="55" r="13" fill="#c58b3c" stroke="#17243a" stroke-width="5"/><circle cx="200" cy="232" r="31" fill="#c58b3c" stroke="#17243a" stroke-width="6"/></g>
+</svg></section>
+<section class="panel" id="address"><h2>Как нас найти</h2><p>Йошкар-Ола, улица Мастерская, дом 8. Учебный адрес для демонстрации макета.</p></section>
+</main><footer>Учебный проект · Вариант 08 · SVG-графика</footer></body></html>

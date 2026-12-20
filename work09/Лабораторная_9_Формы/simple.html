@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Уведомление о поступлении букета</title><style>
+:root{--accent:#a83d65;--ink:#342632;--muted:#786b75;--bg:#fff7f8;--line:#e7cbd5}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);font:15px/1.5 Arial,sans-serif;color:var(--ink)}
+.card{max-width:720px;margin:0 auto;background:white;border-radius:18px;padding:28px;box-shadow:0 8px 28px #6c294015}
+h1{margin-top:0;color:#7f294c}.hint{color:var(--muted);font-size:13px}
+label{display:block;margin:13px 0 5px;font-weight:700}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:white}
+input[type=radio],input[type=checkbox]{width:auto;margin-right:7px}.choice{font-weight:400;margin:7px 0}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:14px 0;padding:12px}legend{font-weight:700;padding:0 6px}
+button{margin-top:18px;padding:12px 20px;border:0;border-radius:8px;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.92)}:focus-visible{outline:3px solid #e6a84b;outline-offset:2px}
+.error{display:block;color:#b42336;font-size:13px;min-height:18px}.invalid{border-color:#b42336!important;background:#fff0f1}
+.success{display:none;margin-top:16px;padding:14px;border-radius:9px;background:#e8f6ec;color:#24643a}
+.summary{display:none;background:#fff0f1;border:1px solid #e7a9b3;padding:12px;border-radius:9px;margin:14px 0}
+.counter{font-size:12px;color:var(--muted);text-align:right}.back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:11px 16px;border:1px solid var(--line);border-radius:9px;background:#fff2f5;color:var(--accent);font-weight:700;text-decoration:none}.back:hover{background:#fce5ec}.back:focus-visible{outline:3px solid #e6a84b;outline-offset:2px}
+</style></head><body><main class="card"><a class="back" href="index.html">← Вернуться на главную страницу с выбором формы</a><h1>Уведомление о поступлении букета</h1><p class="hint">Поля со звёздочкой * обязательны. Данные не отправляются на сервер.</p>
+<form id="f" novalidate>
+<label for="name">Имя *</label><input id="name" name="name" type="text" required minlength="2" placeholder="Например, Анна">
+<span class="error" id="e-name"></span>
+<label for="email">E-mail *</label><input id="email" name="email" type="email" required placeholder="anna@example.ru">
+<span class="error" id="e-email"></span>
+<label for="bouquet">Название букета *</label><input id="bouquet" name="bouquet" required placeholder="Например, «Нежность»">
+<span class="error" id="e-bouquet"></span>
+<button type="submit">Сообщить о поступлении</button><div class="success" id="ok" role="status"></div>
+</form><script>
+const form=document.getElementById('f');
+const rules=[
+ [form.elements.name,'e-name',{valueMissing:'Введите имя.',tooShort:'Имя должно содержать не менее 2 символов.'}],
+ [form.elements.email,'e-email',{valueMissing:'Введите e-mail.',typeMismatch:'Введите адрес в формате name@example.ru.'}],
+ [form.elements.bouquet,'e-bouquet',{valueMissing:'Укажите название букета.'}]
+];
+function check(el,id,msg){let key=Object.keys(msg).find(k=>el.validity[k]);document.getElementById(id).textContent=key?msg[key]:'';el.classList.toggle('invalid',!!key);return !key;}
+form.addEventListener('submit',e=>{e.preventDefault();let ok=rules.map(r=>check(...r)).every(Boolean);let box=document.getElementById('ok');box.style.display=ok?'block':'none';if(ok)box.textContent=`Спасибо, ${form.elements.name.value}! Мы сообщим на ${form.elements.email.value}, когда появится букет «${form.elements.bouquet.value}».`;});
+</script></main></body></html>

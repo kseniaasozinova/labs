@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Туристическая поездка — вариант 08</title>
+  <!-- Автономная версия: CSS и JS встроены, внешних файлов не требует. -->
+  <style>
+/* Внешний styles.css встроен для автономной версии */
+/* ============================================================
+   Туристическая поездка (вариант 08) — стили страницы.
+   Оформление вынесено во внешний файл: страница остаётся
+   читаемой и без стилей (разметка семантическая).
+   ============================================================ */
+
+:root {
+  --accent: #0f766e;        /* основной изумрудный — цвет маршрута */
+  --accent-dark: #115e59;
+  --accent-light: #ecfdf5;  /* фон шапки и выделений */
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --error: #b91c1c;         /* текст ошибки: не одним цветом, а словами */
+  --ok: #166534;
+  --focus: #b45309;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: #f5f7f6;
+}
+
+.container {
+  width: min(100% - 2rem, 880px);
+  margin-inline: auto;
+}
+
+/* Видимая клавиатурная навигация */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* --- Шапка --- */
+.page-header {
+  padding: 1.75rem 0 1.25rem;
+  background: var(--accent-light);
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0 0 .35rem;
+  font-size: 2rem;
+  line-height: 1.25;
+  color: var(--accent-dark);
+}
+
+.tagline { margin: 0; color: var(--muted); }
+
+/* --- Секции-карточки --- */
+section {
+  margin-block: 1.75rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: .8rem;
+  box-shadow: 0 3px 12px rgb(0 0 / .05);
+}
+
+h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.4rem;
+  color: var(--accent-dark);
+}
+
+.hint {
+  margin: 0 0 1rem;
+  font-size: .92rem;
+  color: var(--muted);
+}
+
+/* --- Форма и элементы --- */
+.field { margin-bottom: 1rem; }
+
+label {
+  display: block;
+  margin-bottom: .3rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea,
+button { font: inherit; }
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .6rem .7rem;
+  color: var(--text);
+  background: #ffffff;
+  border: 1px solid #64748b;
+  border-radius: .45rem;
+}
+
+textarea { resize: vertical; }
+
+button {
+  padding: .6rem 1.05rem;
+  border: 0;
+  border-radius: .45rem;
+  color: #ffffff;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background-color .15s;
+}
+
+button:hover { background: var(--accent-dark); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: 1rem;
+}
+
+/* --- Статусы результатов и ошибок --- */
+.status {
+  min-height: 1.5em;
+  margin: .9rem 0 0;
+  font-weight: 700;
+  white-space: pre-line;   /* многострочные ошибки читаются с экрана */
+}
+
+.status.is-error { color: var(--error); }
+.status.is-ok    { color: var(--ok); }
+
+/* --- Подвал --- */
+footer {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+footer p { margin: 0; }
+
+/* --- Адаптивность: настольный экран и 375 px --- */
+@media (max-width: 560px) {
+  h1 { font-size: 1.5rem; }
+  section { padding: 1rem; }
+  .actions button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <h1>Туристическая поездка</h1>
+      <p class="tagline">Учебный помощник: рассчитайте бюджет, выберите готовый тур и скопируйте маршрутный лист.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Сценарий A: расчёт бюджета -->
+    <section id="budget" aria-labelledby="budget-title">
+      <h2 id="budget-title">Сценарий A. Расчёт бюджета</h2>
+      <p class="hint">Стоимость: 1500 руб. за каждый день и 3000 руб. за каждую ночь. Ночей всегда на одну меньше, чем дней: поездка на один день обходится без ночёвки. Допустимо от 1 до 14 дней.</p>
+      <form id="budgetForm" novalidate>
+        <div class="field">
+          <label for="routeName">Название маршрута</label>
+          <input id="routeName" name="routeName" type="text" maxlength="80" placeholder="Например, Золотое кольцо" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="days">Дней в поездке (от 1 до 14)</label>
+          <input id="days" name="days" type="number" min="1" max="14" step="1" inputmode="numeric" placeholder="1">
+        </div>
+        <button type="submit">Рассчитать бюджет</button>
+        <p class="status" id="budgetResult" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Сценарий B: автозаполнение по турам -->
+    <section id="tours" aria-labelledby="tours-title">
+      <h2 id="tours-title">Сценарий B. Готовые туры</h2>
+      <p class="hint">Выберите тур — название маршрута и число дней подставятся в форму расчёта, бюджет пересчитается сразу. Значения можно изменить вручную.</p>
+      <div class="field">
+        <label for="tourTemplate">Шаблон тура</label>
+        <select id="tourTemplate" name="tourTemplate">
+          <option value="">Выберите тур</option>
+          <option value="kazan">Казань — выходные (2 дня)</option>
+          <option value="goldring">Золотое кольцо (5 дней)</option>
+          <option value="baikal">Байкал зимой (8 дней)</option>
+        </select>
+      </div>
+      <p class="status" id="tourStatus" role="status"></p>
+    </section>
+
+    <!-- Сценарий C: маршрутный лист и копирование -->
+    <section id="sheet" aria-labelledby="sheet-title">
+      <h2 id="sheet-title">Сценарий C. Маршрутный лист</h2>
+      <p class="hint">Сначала заполните сценарий A. Кнопка «Сформировать» соберёт текст маршрутного листа, кнопка «Копировать» поместит его в буфер обмена. Копирование работает на localhost или HTTPS: при отказе браузера текст выделяется для ручного копирования.</p>
+      <div class="actions">
+        <button type="button" id="makeSheet">Сформировать</button>
+        <button type="button" id="copySheet">Копировать</button>
+      </div>
+      <div class="field">
+        <label for="itineraryText">Маршрутный лист</label>
+        <textarea id="itineraryText" rows="4" readonly placeholder="Здесь появится маршрутный лист"></textarea>
+      </div>
+      <p class="status" id="copyStatus" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p>Учебный проект по JavaScript: вариант 08 «Туристическая поездка». Данные не отправляются на сервер.</p>
+  </footer>
+
+  <script>
+/* js/main.js встроен для автономной версии; скрипт в конце body — DOM уже разобран */
+'use strict';
+
+/* ============================================================
+   Туристическая поездка (вариант 08).
+   Три пользовательских сценария:
+   A. calculateBudget() — расчёт бюджета поездки;
+   B. applyTour()       — автозаполнение по шаблону тура;
+   C. copyItinerary()   — копирование маршрутного листа.
+   Скрипт подключён с defer, поэтому DOM уже разобран.
+   ============================================================ */
+
+/* --- Константы предметной области --- */
+const DAY_RATE = 1500;    // руб. за каждый день поездки
+const NIGHT_RATE = 3000;  // руб. за каждую ночь
+const MIN_DAYS = 1;       // одна поездка без ночёвки допустима
+const MAX_DAYS = 14;      // верхняя граница по условию варианта
+
+/* --- Элементы страницы --- */
+const budgetForm = document.querySelector('#budgetForm');
+const routeName = document.querySelector('#routeName');
+const daysInput = document.querySelector('#days');
+const budgetResult = document.querySelector('#budgetResult');
+const tourTemplate = document.querySelector('#tourTemplate');
+const tourStatus = document.querySelector('#tourStatus');
+const itineraryText = document.querySelector('#itineraryText');
+const copyStatus = document.querySelector('#copyStatus');
+
+/* Успех и ошибка различаются не только цветом, но и текстом:
+   цветовой класс лишь усиливает сообщение. */
+function setStatus(el, text, kind) {
+  el.classList.remove('is-error', 'is-ok');
+  if (kind) el.classList.add(`is-${kind}`);
+  el.textContent = text;
+}
+
+/* ============================================================
+   Расчётные функции без обращений к странице — их удобно
+   проверять в консоли (разделение расчёта и вывода).
+   ============================================================ */
+
+/* Чистая функция расчёта. Ночей всегда на одну меньше, чем дней:
+   поездка длительностью один день не включает ночёвку.
+   Возвращает null для любого недопустимого числа дней. */
+function budgetFor(days) {
+  if (!Number.isInteger(days) || days < MIN_DAYS || days > MAX_DAYS) {
+    return null;
+  }
+  const nights = days - 1;
+  return {
+    days,
+    nights,
+    daysCost: days * DAY_RATE,
+    nightsCost: nights * NIGHT_RATE,
+    total: days * DAY_RATE + nights * NIGHT_RATE
+  };
+}
+
+/* Собирает текст маршрутного листа из готовых данных. */
+function buildItineraryText(trip) {
+  return [
+    'Маршрутный лист',
+    `Маршрут: ${trip.name}`,
+    `Продолжительность: ${trip.days} дн. (${trip.nights} ноч.)`,
+    `Бюджет: ${trip.total} руб. ` +
+      `(${DAY_RATE} руб. × ${trip.days} дн. + ${NIGHT_RATE} руб. × ${trip.nights} ноч.)`
+  ].join('\n');
+}
+
+/* Читает и проверяет поля сценария A. Number('') даёт 0, поэтому
+   пустое поле отбраковывается до преобразования. Ошибка попадает
+   в переданный обработчик и возвращается null. */
+function getValidatedTrip(onError) {
+  const name = routeName.value.trim();
+  if (!name) {
+    onError('Укажите название маршрута');
+    return null;
+  }
+  const raw = daysInput.value.trim();
+  if (!raw) {
+    onError('Введите число дней: целое значение от 1 до 14');
+    return null;
+  }
+  const days = Number(raw);
+  if (!Number.isInteger(days)) {
+    onError('Число дней должно быть целым, например 2 или 7');
+    return null;
+  }
+  if (days < MIN_DAYS || days > MAX_DAYS) {
+    onError(`Число дней должно быть от ${MIN_DAYS} до ${MAX_DAYS}, а введено ${days}`);
+    return null;
+  }
+  return { name, ...budgetFor(days) };
+}
+
+/* ============================================================
+   Сценарий A: расчёт бюджета.
+   ============================================================ */
+function calculateBudget() {
+  const trip = getValidatedTrip(msg => setStatus(budgetResult, msg, 'error'));
+  if (!trip) return null;
+  setStatus(
+    budgetResult,
+    `Маршрут «${trip.name}»: ${trip.days} дн. / ${trip.nights} ноч. ` +
+      `Бюджет: ${trip.total} руб. ` +
+      `(${DAY_RATE} руб. × ${trip.days} дн. + ${NIGHT_RATE} руб. × ${trip.nights} ноч.)`,
+    'ok'
+  );
+  return trip;
+}
+
+/* ============================================================
+   Сценарий B: автозаполнение по шаблону тура.
+   ============================================================ */
+const TOURS = {
+  kazan: { name: 'Казань — выходные', days: 2 },
+  goldring: { name: 'Золотое кольцо', days: 5 },
+  baikal: { name: 'Байкал зимой', days: 8 }
+};
+
+function applyTour() {
+  const tour = TOURS[tourTemplate.value];
+  if (!tour) {
+    setStatus(tourStatus, 'Выберите один из трёх туров в списке', 'error');
+    return;
+  }
+  routeName.value = tour.name;
+  daysInput.value = String(tour.days);
+  /* Присваивание value не создаёт событие input, поэтому расчёт
+     вызываем явно, чтобы бюджет обновился вместе с полями. */
+  const trip = calculateBudget();
+  if (trip) {
+    setStatus(
+      tourStatus,
+      `Тур «${tour.name}» подставлен: ${tour.days} дн. Бюджет пересчитан автоматически`,
+      'ok'
+    );
+  }
+}
+
+/* ============================================================
+   Сценарий C: формирование и копирование маршрутного листа.
+   ============================================================ */
+
+/* Формирование текста листа по текущим данным сценария A. */
+function makeItinerary() {
+  const trip = getValidatedTrip(msg => setStatus(copyStatus, msg, 'error'));
+  if (!trip) {
+    itineraryText.value = '';
+    return null;
+  }
+  itineraryText.value = buildItineraryText(trip);
+  setStatus(copyStatus, 'Маршрутный лист сформирован — можно копировать', 'ok');
+  return trip;
+}
+
+/* Копирование. navigator.clipboard требует безопасный контекст
+   (localhost или HTTPS); при отказе выделяем текст и даём
+   понятную инструкцию ручного копирования. */
+async function copyItinerary() {
+  if (!itineraryText.value.trim()) {
+    setStatus(
+      copyStatus,
+      'Сначала заполните сценарий A и нажмите «Сформировать»',
+      'error'
+    );
+    return;
+  }
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      throw new Error('Clipboard API недоступен');
+    }
+    await navigator.clipboard.writeText(itineraryText.value);
+    setStatus(copyStatus, 'Маршрутный лист скопирован в буфер обмена', 'ok');
+  } catch (err) {
+    itineraryText.focus();
+    itineraryText.select();
+    setStatus(
+      copyStatus,
+      'Автокопирование недоступно в этом окружении. Текст выделен — ' +
+        'скопируйте вручную: Ctrl+C (или Cmd+C)',
+      'error'
+    );
+  }
+}
+
+/* ============================================================
+   События. Обработчик передаётся как функция, без вызова.
+   ============================================================ */
+budgetForm.addEventListener('submit', event => {
+  event.preventDefault();          // учебная форма: без отправки в сеть
+  calculateBudget();
+});
+
+/* Немедленный пересчёт при вводе: после исправления ошибочного
+   значения функция снова работает без перезагрузки страницы. */
+routeName.addEventListener('input', calculateBudget);
+daysInput.addEventListener('input', calculateBudget);
+
+tourTemplate.addEventListener('change', applyTour);
+
+document.querySelector('#makeSheet').addEventListener('click', makeItinerary);
+document.querySelector('#copySheet').addEventListener('click', copyItinerary);
+
+/* Начальное состояние без ошибки: приглашение к заполнению. */
+setStatus(
+  budgetResult,
+  'Введите название маршрута и число дней — бюджет появится автоматически',
+  null
+);
+  </script>
+</body>
+</html>

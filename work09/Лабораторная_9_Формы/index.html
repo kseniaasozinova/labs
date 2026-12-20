@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторная работа № 9 — Цветочный магазин «Пион»</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:36px 18px;background:#fff7f8;color:#342632;font:16px/1.5 Arial,sans-serif}
+main{max-width:850px;margin:0 auto}.intro{padding:30px;background:#fff;border:1px solid #ead3dc;border-radius:18px;box-shadow:0 8px 28px #6c294015}
+h1{margin:0 0 8px;color:#7f294c}.muted{color:#786b75}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.card{display:flex;flex-direction:column;gap:10px;padding:22px;background:#fff;border:1px solid #e7cbd5;border-radius:14px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #6c294018}.num{color:#a83d65;font-size:13px;font-weight:700}.card strong{color:#7f294c;font-size:18px}.open{display:inline-block;align-self:flex-start;margin-top:4px;padding:10px 15px;border-radius:8px;background:#a83d65;color:white;font-weight:700}
+a:focus-visible{outline:3px solid #e6a84b;outline-offset:3px}
+@media(max-width:520px){body{padding:18px 12px}.intro{padding:22px}}
+</style>
+</head>
+<body><main>
+<section class="intro">
+<h1>Цветочный магазин «Пион»</h1>
+<p><strong>Лабораторная работа № 9 · Вариант 08</strong></p>
+<p class="muted">Выберите одну из трёх форм для просмотра и проверки. Все страницы находятся в этой же папке. Чтобы вернуться сюда, нажмите кнопку вверху любой формы.</p>
+</section>
+<section class="cards" aria-label="Выбор формы">
+<a class="card" href="simple.html"><span class="num">ФОРМА 1</span><strong>Простая форма</strong><span>Уведомление о поступлении букета.</span><span class="open">Открыть форму →</span></a>
+<a class="card" href="medium.html"><span class="num">ФОРМА 2</span><strong>Средняя форма</strong><span>Заказ букета с доставкой.</span><span class="open">Открыть форму →</span></a>
+<a class="card" href="complex.html"><span class="num">ФОРМА 3</span><strong>Сложная форма</strong><span>Премиальный заказ с дополнительными параметрами.</span><span class="open">Открыть форму →</span></a>
+</section>
+</main></body></html>
